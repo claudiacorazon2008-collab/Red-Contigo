@@ -88,7 +88,7 @@ export default function App() {
       : cursorResolved;
     root.style.setProperty(
       '--custom-cursor',
-      `url('${cursorUrl}') 14 4`
+      `url('${cursorUrl}') 26 5`
     );
 
     if (activeContent.general?.siteName && activeContent.general?.subtitle) {
