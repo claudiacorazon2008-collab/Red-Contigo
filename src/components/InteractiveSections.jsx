@@ -47,7 +47,7 @@ export function SafeSpacesTalksSection({
   return (
     <section
       id="espacios-igualdad"
-      className="py-16 lg:py-24 bg-arena border-b border-[#E5E7EB]/60"
+      className="py-16 lg:py-24 bg-fondo-pagina border-b border-pizarra/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -247,7 +247,7 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
     pillars.find((p) => p.id === activePillarId) || pillars[0];
 
   return (
-    <section id="guia-accion" className="py-16 lg:py-24 bg-arena">
+    <section id="guia-accion" className="py-16 lg:py-24 bg-fondo-pagina">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Parte A */}
         <div>
@@ -498,7 +498,7 @@ export function AnonymousChannelSection({
   return (
     <section
       id="canal-anonimo"
-      className="py-16 lg:py-24 bg-arenaDark/60 border-t border-[#E5E7EB]/60"
+      className="py-16 lg:py-24 bg-fondo-pagina-alt border-t border-pizarra/10"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="card-editorial p-7 sm:p-10 lg:p-12">

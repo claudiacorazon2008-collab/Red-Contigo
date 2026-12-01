@@ -16,7 +16,7 @@ export function ProjectSection({ fundamentos, mediaMap }) {
   return (
     <section
       id="problematica"
-      className="py-16 lg:py-24 bg-arena border-t border-[#E5E7EB]/60"
+      className="py-16 lg:py-24 bg-fondo-pagina border-t border-pizarra/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
@@ -82,7 +82,7 @@ export function ConceptsSection({ conceptos, mediaMap }) {
   return (
     <section
       id="conceptos"
-      className="py-16 lg:py-24 bg-arenaDark/60 border-y border-[#E5E7EB]"
+      className="py-16 lg:py-24 bg-fondo-pagina-alt border-y border-pizarra/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">

@@ -14,9 +14,17 @@ select,
 
 body {
   margin: 0;
-  background-color: var(--color-arena, #F8F7F4);
+  background-color: var(--color-fondoPagina, #C7D6E5);
   color: var(--color-carbon, #1F2937);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.bg-fondo-pagina {
+  background-color: var(--color-fondoPagina, #C7D6E5);
+}
+
+.bg-fondo-pagina-alt {
+  background-color: var(--color-fondoPaginaAlt, #BACBDA);
 }
 
 /* Scrollbar estilizado en tonos arena y gris suave */

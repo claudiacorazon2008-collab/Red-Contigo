@@ -45,7 +45,7 @@ export default function HeroSection({
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-arena pt-10 pb-16 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-fondo-pagina pt-10 pb-16 lg:pt-16 lg:pb-24"
     >
       {/* Fondo superior: ancho completo sin recortes, nítida, difuminada únicamente en su borde inferior */}
       <div

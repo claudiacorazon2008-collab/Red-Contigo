@@ -22,6 +22,8 @@ export const DEFAULT_CMS_CONTENT = {
       '© 2026 RedContigo — Iniciativa comunitaria de Claudia Chamoli y Dafnhe Rojas para promover calles seguras.',
     footerQuote: 'Donde hay respeto mutuo, florece la igualdad.',
     colors: {
+      fondoPagina: '#C7D6E5',
+      fondoPaginaAlt: '#BACBDA',
       arena: '#F8F7F4',
       arenaDark: '#EFECE6',
       pizarra: '#1E3A5F',

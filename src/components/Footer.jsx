@@ -11,7 +11,7 @@ export default function Footer({
   return (
     <footer className="relative bg-pizarra text-white mt-0">
       {/* Onda SVG orgánica superior en azul pizarra */}
-      <div className="bg-arenaDark/60 leading-none overflow-hidden">
+      <div className="bg-fondo-pagina-alt leading-none overflow-hidden">
         <svg
           viewBox="0 0 1440 90"
           fill="none"
