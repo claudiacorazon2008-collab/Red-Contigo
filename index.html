@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedContigo | Red de Apoyo, Igualdad y Espacios Seguros</title>
+    <link rel="icon" type="image/png" href="/logo-redcontigo.png" />
+
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              arena: '#F8F7F4',
+              arenaDark: '#EFECE6',
+              pizarra: '#1E3A5F',
+              pizarraDark: '#152A45',
+              salvia: '#2A7B6F',
+              salviaLight: '#EBF5F3',
+              terracota: '#D97736',
+              terracotaDark: '#B85F24',
+              carbon: '#1F2937',
+              grisMedio: '#4B5563',
+            },
+            fontFamily: {
+              serif: ['"Fraunces"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-arena text-carbon font-sans antialiased selection:bg-salvia/20 selection:text-pizarra">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
