@@ -84,11 +84,11 @@ export default function App() {
       mediaMap
     );
     const cursorUrl = cursorResolved.startsWith('/')
-      ? `${cursorResolved}?v=20261201b`
+      ? `${cursorResolved}?v=20261201c`
       : cursorResolved;
     root.style.setProperty(
       '--custom-cursor',
-      `url('${cursorUrl}') 17 4`
+      `url('${cursorUrl}') 15 4`
     );
 
     if (activeContent.general?.siteName && activeContent.general?.subtitle) {
