@@ -83,9 +83,12 @@ export default function App() {
       activeContent.general?.cursorImage || 'puntero-custom.png',
       mediaMap
     );
+    const cursorUrl = cursorResolved.startsWith('/')
+      ? `${cursorResolved}?v=20261201b`
+      : cursorResolved;
     root.style.setProperty(
       '--custom-cursor',
-      `url('${cursorResolved}') 17 4`
+      `url('${cursorUrl}') 17 4`
     );
 
     if (activeContent.general?.siteName && activeContent.general?.subtitle) {
