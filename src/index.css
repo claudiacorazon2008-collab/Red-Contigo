@@ -9,7 +9,7 @@ button,
 label,
 select,
 [role="button"] {
-  cursor: var(--custom-cursor, url('/puntero-custom.png?v=20261201c') 15 4), auto !important;
+  cursor: var(--custom-cursor, url('/puntero-custom.png?v=20261201d') 20 4), auto !important;
 }
 
 body {
