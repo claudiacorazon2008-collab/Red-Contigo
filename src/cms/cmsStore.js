@@ -7,6 +7,7 @@ const KEYS = {
   INBOX: 'redcontigo_cms_inbox_v1',
   AUTH: 'redcontigo_cms_admin_session_v1',
   ADMIN_PASS: 'redcontigo_cms_admin_pass_v1',
+  ADMIN_PASSES: 'redcontigo_cms_admin_passes_v1',
   LAST_CODE: 'redcontigo_ultimo_codigo',
   CITAS_LEGACY: 'redcontigo_citas_v1',
 };
@@ -27,6 +28,11 @@ export const ADMIN_ACCOUNTS = [
 ];
 
 export const DEFAULT_ADMIN_PASS = 'redcontigo2026';
+
+export const DEFAULT_ADMIN_PASSWORDS = {
+  claudia: 'redcontigo2026',
+  dafnhe: '1661708',
+};
 
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -277,12 +283,22 @@ export function addSubmissionNote(id, autor, texto) {
   return inbox;
 }
 
-export function getAdminPassword() {
-  return localStorage.getItem(KEYS.ADMIN_PASS) || DEFAULT_ADMIN_PASS;
+export function getAdminPassword(adminId = 'claudia') {
+  const passes = safeParse(localStorage.getItem(KEYS.ADMIN_PASSES), {});
+  if (passes && passes[adminId]) {
+    return passes[adminId];
+  }
+  if (adminId === 'claudia') {
+    const legacy = localStorage.getItem(KEYS.ADMIN_PASS);
+    if (legacy) return legacy;
+  }
+  return DEFAULT_ADMIN_PASSWORDS[adminId] || DEFAULT_ADMIN_PASS;
 }
 
-export function setAdminPassword(newPass) {
-  localStorage.setItem(KEYS.ADMIN_PASS, newPass);
+export function setAdminPassword(newPass, adminId = 'claudia') {
+  const passes = safeParse(localStorage.getItem(KEYS.ADMIN_PASSES), {}) || {};
+  passes[adminId] = newPass;
+  localStorage.setItem(KEYS.ADMIN_PASSES, JSON.stringify(passes));
 }
 
 export function loadAdminSession() {

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ADMIN_ACCOUNTS,
-  DEFAULT_ADMIN_PASS,
   getAdminPassword,
   hasUnpublishedChanges,
   setAdminPassword,
@@ -67,13 +66,14 @@ export default function AdminDashboard({
 }) {
   const [selectedAdminId, setSelectedAdminId] = useState(ADMIN_ACCOUNTS[0].id);
   const [passwordInput, setPasswordInput] = useState('');
+  const [showLoginPass, setShowLoginPass] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [activeTab, setActiveTab] = useState('general');
   const [newPassword, setNewPassword] = useState('');
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
-    const expected = getAdminPassword();
+    const expected = getAdminPassword(selectedAdminId);
     if (passwordInput !== expected) {
       setLoginError('Contraseña incorrecta. Verifica tus credenciales.');
       return;
@@ -177,14 +177,24 @@ export default function AdminDashboard({
               <label className="block text-xs font-bold uppercase tracking-wider text-grisMedio mb-1.5">
                 Contraseña del CMS
               </label>
-              <input
-                type="password"
-                required
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Ingresa la contraseña"
-                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
-              />
+              <div className="relative">
+                <input
+                  type={showLoginPass ? 'text' : 'password'}
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Ingresa la contraseña de tu cuenta"
+                  className="w-full pl-4 pr-11 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowLoginPass((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-grisMedio hover:text-pizarra p-1"
+                  aria-label={showLoginPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                >
+                  <i className={`ph ${showLoginPass ? 'ph-eye-slash' : 'ph-eye'} text-lg`} />
+                </button>
+              </div>
             </div>
 
             {loginError && (
@@ -201,9 +211,9 @@ export default function AdminDashboard({
 
           <div className="p-3.5 rounded-2xl bg-salviaLight/70 border border-salvia/25 text-xs text-pizarra">
             <span className="font-bold block mb-0.5">
-              Acceso inicial para Claudia & Dafnhe:
+              Acceso privado para Claudia Chamoli & Dafnhe Rojas
             </span>
-            Contraseña predeterminada: <code>{DEFAULT_ADMIN_PASS}</code>
+            Selecciona tu cuenta e ingresa tu contraseña personal de administradora.
           </div>
         </div>
       </div>
@@ -373,11 +383,14 @@ export default function AdminDashboard({
             </div>
 
             <div className="pt-2 border-t border-[#E5E7EB] space-y-2">
+              <p className="text-[11px] font-semibold text-pizarra">
+                Contraseña de {adminSession.name}
+              </p>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Nueva contraseña CMS"
+                placeholder="Nueva contraseña personal"
                 className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] text-xs"
               />
               <button
@@ -387,13 +400,13 @@ export default function AdminDashboard({
                     showToast('La contraseña debe tener al menos 4 caracteres.');
                     return;
                   }
-                  setAdminPassword(newPassword.trim());
+                  setAdminPassword(newPassword.trim(), adminSession.id);
                   setNewPassword('');
-                  showToast('Contraseña del CMS actualizada.');
+                  showToast(`Contraseña de ${adminSession.name} actualizada.`);
                 }}
                 className="w-full px-3 py-2 rounded-xl bg-pizarra text-white text-xs font-semibold"
               >
-                Actualizar contraseña
+                Actualizar mi contraseña
               </button>
             </div>
           </div>
