@@ -359,15 +359,17 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
           </div>
 
           {/* Debajo, tarjeta con espacios-seguros-apoyo.webp */}
-          <div className="card-editorial overflow-hidden">
-            <SmartImage
-              src={guiaAccion.partA.supportImage}
-              mediaMap={mediaMap}
-              alt={guiaAccion.partA.supportImageAlt}
-              className="w-full h-72 sm:h-80 object-cover"
-              fallbackTitle="Espacios seguros y apoyo en comunidad"
-              fallbackIcon="ph-shield-plus"
-            />
+          <div className="card-editorial overflow-hidden max-w-3xl mx-auto">
+            <div className="aspect-[17/10] bg-arenaDark overflow-hidden">
+              <SmartImage
+                src={guiaAccion.partA.supportImage}
+                mediaMap={mediaMap}
+                alt={guiaAccion.partA.supportImageAlt}
+                className="w-full h-full object-cover object-center"
+                fallbackTitle="Espacios seguros y apoyo en comunidad"
+                fallbackIcon="ph-shield-plus"
+              />
+            </div>
           </div>
         </div>
 
