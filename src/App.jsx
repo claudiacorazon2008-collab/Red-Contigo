@@ -79,17 +79,46 @@ export default function App() {
       root.style.setProperty(`--color-${key}`, val);
     });
 
-    const cursorResolved = resolveMediaSrc(
-      activeContent.general?.cursorImage || 'puntero-custom.png',
-      mediaMap
-    );
-    const cursorUrl = cursorResolved.startsWith('/')
-      ? `${cursorResolved}?v=20261201d`
-      : cursorResolved;
-    root.style.setProperty(
-      '--custom-cursor',
-      `url('${cursorUrl}') 26 5`
-    );
+    const applyResponsiveCursor = () => {
+      const cursorConfig =
+        activeContent.general?.cursorImage || 'puntero-custom.png';
+      const cursorResolved = resolveMediaSrc(cursorConfig, mediaMap);
+      const isDefaultCursor =
+        !cursorResolved.startsWith('data:') &&
+        (cursorConfig === 'puntero-custom.png' ||
+          cursorConfig === '/puntero-custom.png');
+
+      let cursorUrl = cursorResolved;
+      let hotspot = '14 3';
+
+      if (isDefaultCursor) {
+        const dpr = window.devicePixelRatio || 1;
+        const maxHeight = Math.floor(124 / dpr);
+        if (maxHeight >= 100) {
+          cursorUrl = '/puntero-custom-100.png?v=20261202';
+          hotspot = '21 5';
+        } else if (maxHeight >= 84) {
+          cursorUrl = '/puntero-custom-84.png?v=20261202';
+          hotspot = '18 4';
+        } else if (maxHeight >= 76) {
+          cursorUrl = '/puntero-custom-76.png?v=20261202';
+          hotspot = '16 4';
+        } else {
+          cursorUrl = '/puntero-custom.png?v=20261202';
+          hotspot = '14 3';
+        }
+      } else if (cursorResolved.startsWith('/')) {
+        cursorUrl = `${cursorResolved}?v=20261202`;
+      }
+
+      root.style.setProperty(
+        '--custom-cursor',
+        `url('${cursorUrl}') ${hotspot}`
+      );
+    };
+
+    applyResponsiveCursor();
+    window.addEventListener('resize', applyResponsiveCursor);
 
     if (activeContent.general?.siteName && activeContent.general?.subtitle) {
       document.title = `${activeContent.general.siteName} | ${activeContent.general.subtitle}`;
@@ -101,6 +130,10 @@ export default function App() {
         ...colors,
       };
     }
+
+    return () => {
+      window.removeEventListener('resize', applyResponsiveCursor);
+    };
   }, [activeContent, mediaMap]);
 
   useEffect(() => {
