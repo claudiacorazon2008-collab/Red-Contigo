@@ -13,6 +13,7 @@ import {
   saveMediaAsset,
 } from './cms/cmsStore';
 import CodeModal from './components/CodeModal';
+import CustomCursor from './components/CustomCursor';
 import { ConceptsSection, ProjectSection } from './components/ContentSections';
 import Footer from './components/Footer';
 import HeroSection from './components/HeroSection';
@@ -79,46 +80,14 @@ export default function App() {
       root.style.setProperty(`--color-${key}`, val);
     });
 
-    const applyResponsiveCursor = () => {
-      const cursorConfig =
-        activeContent.general?.cursorImage || 'puntero-custom.png';
-      const cursorResolved = resolveMediaSrc(cursorConfig, mediaMap);
-      const isDefaultCursor =
-        !cursorResolved.startsWith('data:') &&
-        (cursorConfig === 'puntero-custom.png' ||
-          cursorConfig === '/puntero-custom.png');
-
-      let cursorUrl = cursorResolved;
-      let hotspot = '14 3';
-
-      if (isDefaultCursor) {
-        const dpr = window.devicePixelRatio || 1;
-        const maxHeight = Math.floor(124 / dpr);
-        if (maxHeight >= 100) {
-          cursorUrl = '/puntero-custom-100.png?v=20261202';
-          hotspot = '21 5';
-        } else if (maxHeight >= 84) {
-          cursorUrl = '/puntero-custom-84.png?v=20261202';
-          hotspot = '18 4';
-        } else if (maxHeight >= 76) {
-          cursorUrl = '/puntero-custom-76.png?v=20261202';
-          hotspot = '16 4';
-        } else {
-          cursorUrl = '/puntero-custom.png?v=20261202';
-          hotspot = '14 3';
-        }
-      } else if (cursorResolved.startsWith('/')) {
-        cursorUrl = `${cursorResolved}?v=20261202`;
-      }
-
-      root.style.setProperty(
-        '--custom-cursor',
-        `url('${cursorUrl}') ${hotspot}`
-      );
-    };
-
-    applyResponsiveCursor();
-    window.addEventListener('resize', applyResponsiveCursor);
+    const cursorResolved = resolveMediaSrc(
+      activeContent.general?.cursorImage || 'puntero-custom.png',
+      mediaMap
+    );
+    const cursorUrl = cursorResolved.startsWith('/')
+      ? `${cursorResolved}?v=20261202b`
+      : cursorResolved;
+    root.style.setProperty('--custom-cursor', `url('${cursorUrl}') 14 3`);
 
     if (activeContent.general?.siteName && activeContent.general?.subtitle) {
       document.title = `${activeContent.general.siteName} | ${activeContent.general.subtitle}`;
@@ -130,10 +99,6 @@ export default function App() {
         ...colors,
       };
     }
-
-    return () => {
-      window.removeEventListener('resize', applyResponsiveCursor);
-    };
   }, [activeContent, mediaMap]);
 
   useEffect(() => {
@@ -352,6 +317,11 @@ export default function App() {
         message={toast.message}
         visible={toast.visible}
         onClose={() => setToast({ visible: false, message: '' })}
+      />
+
+      <CustomCursor
+        cursorImage={activeContent.general?.cursorImage}
+        mediaMap={mediaMap}
       />
     </>
   );
