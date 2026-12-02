@@ -17,26 +17,26 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-2.5 sm:gap-4">
           {/* Izquierda: logotipo sin caja de fondo */}
           <a
             href="#inicio"
-            className="flex items-center gap-3 shrink-0 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none"
           >
             <SmartImage
               src={general.logoImage}
               mediaMap={mediaMap}
               alt="Logo RedContigo"
-              className="w-11 h-11 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
               isLogo
             />
-            <div className="leading-tight">
-              <span className="block font-serif text-xl sm:text-2xl font-bold text-pizarra tracking-tight">
+            <div className="leading-tight min-w-0">
+              <span className="block font-serif text-lg sm:text-2xl font-bold text-pizarra tracking-tight">
                 {general.sitePrefix}
                 <span className="text-salvia">{general.siteHighlight}</span>
               </span>
-              <span className="block text-[11px] sm:text-xs font-medium text-grisMedio">
+              <span className="block text-[10px] sm:text-xs font-medium text-grisMedio truncate">
                 {general.subtitle}
               </span>
             </div>
@@ -97,7 +97,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-2xl border border-[#E5E7EB] bg-white text-pizarra hover:bg-arenaDark transition-colors"
+            className="xl:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-[#E5E7EB] bg-white text-pizarra hover:bg-arenaDark transition-colors"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
           >
@@ -110,9 +110,9 @@ export default function Navbar({
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="xl:hidden border-t border-[#E5E7EB] bg-white/95 backdrop-blur-md animate-fade-slide"
+          className="xl:hidden border-t border-[#E5E7EB] bg-white/95 backdrop-blur-md animate-fade-slide max-h-[calc(100dvh-4.25rem)] overflow-y-auto shadow-lg"
         >
-          <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col gap-3">
+          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
               const isCanal = link.href === '#canal-anonimo';
               return (

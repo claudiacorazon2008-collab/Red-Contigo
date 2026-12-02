@@ -249,7 +249,7 @@ export default function App() {
           showToast={showToast}
         />
       ) : (
-        <div className="min-h-screen flex flex-col bg-arena text-carbon font-sans">
+        <div className="min-h-screen flex flex-col bg-fondo-pagina text-carbon font-sans overflow-x-hidden">
           {/* Banner flotante si está en Modo Vista Previa (Borrador) */}
           {isPreviewMode && (
             <div className="bg-pizarraDark text-white px-4 py-2.5 text-xs sm:text-sm border-b border-white/15">

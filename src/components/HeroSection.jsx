@@ -45,7 +45,7 @@ export default function HeroSection({
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-fondo-pagina pt-10 pb-16 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-fondo-pagina pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-16 lg:pb-24"
     >
       {/* Fondo superior: ancho completo sin recortes, nítida, difuminada únicamente en su borde inferior */}
       <div
@@ -62,31 +62,31 @@ export default function HeroSection({
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
           {/* Columna izquierda (editorial) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-[#E5E7EB] shadow-sm text-xs sm:text-sm font-semibold text-pizarra">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/95 border border-[#E5E7EB] shadow-sm text-xs sm:text-sm font-semibold text-pizarra">
               <i className="ph ph-sparkle text-terracota text-base" />
               <span>{hero.badge}</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-pizarra leading-[1.12] tracking-tight">
+            <h1 className="font-serif text-[2rem] sm:text-5xl lg:text-[3.35rem] font-bold text-pizarra leading-[1.14] tracking-tight">
               {hero.titleLead}{' '}
               <span className="text-salvia italic font-semibold">
                 {hero.titleHighlight}
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-grisMedio leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-lg text-grisMedio leading-relaxed max-w-2xl">
               {hero.description}
             </p>
 
             {/* Dos botones */}
-            <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5 pt-1">
               <a
                 href="#canal-anonimo"
                 onClick={onOpenWriteForm}
-                className="btn-primary inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-md"
+                className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-md"
               >
                 <i className="ph ph-paper-plane-tilt text-lg" />
                 {hero.primaryButtonText}
@@ -94,7 +94,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onOpenCodeModal}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white border border-pizarra/25 text-pizarra font-semibold text-sm sm:text-base shadow-sm hover:bg-arenaDark transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white border border-pizarra/25 text-pizarra font-semibold text-sm sm:text-base shadow-sm hover:bg-arenaDark transition-colors"
               >
                 <i className="ph ph-magnifying-glass text-lg text-terracota" />
                 {hero.secondaryButtonText}
@@ -102,14 +102,14 @@ export default function HeroSection({
             </div>
 
             {/* 3 pilares numéricos/clave */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-2 sm:pt-4 max-w-2xl">
               {hero.metrics.map((metric, idx) => (
                 <div
                   key={metric.value + idx}
-                  className="bg-white/95 border border-[#E5E7EB] rounded-2xl p-4 shadow-sm"
+                  className="bg-white/95 border border-[#E5E7EB] rounded-2xl p-3.5 sm:p-4 shadow-sm flex items-center gap-3 sm:block"
                 >
                   <p
-                    className={`font-serif text-xl sm:text-2xl font-bold ${
+                    className={`font-serif text-lg sm:text-2xl font-bold shrink-0 min-w-[4.5rem] sm:min-w-0 ${
                       idx === 0
                         ? 'text-pizarra'
                         : idx === 1
@@ -119,7 +119,7 @@ export default function HeroSection({
                   >
                     {metric.value}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-grisMedio mt-1 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-grisMedio sm:mt-1 leading-snug">
                     {metric.label}
                   </p>
                 </div>
@@ -129,13 +129,13 @@ export default function HeroSection({
 
           {/* Columna derecha: tarjeta visual de confianza */}
           <div className="lg:col-span-5">
-            <div className="card-editorial p-6 sm:p-7 space-y-5">
-              <div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] pb-4">
+            <div className="card-editorial p-5 sm:p-7 space-y-4 sm:space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3.5 sm:pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-salvia">
+                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-salvia">
                     {hero.trustCard.headerLeft}
                   </span>
-                  <h2 className="font-serif text-xl font-bold text-pizarra">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-pizarra">
                     {hero.trustCard.headerRight}
                   </h2>
                 </div>
@@ -146,7 +146,7 @@ export default function HeroSection({
               </div>
 
               {/* Ilustración SVG de balanza equilibrada */}
-              <div className="bg-arena rounded-2xl p-4 border border-[#E5E7EB]/80 text-center">
+              <div className="bg-arena rounded-2xl p-3.5 sm:p-4 border border-[#E5E7EB]/80 text-center">
                 <EqualityScaleSvg />
                 <p className="text-xs font-semibold text-pizarra mt-1">
                   {hero.trustCard.scalePhrase}
@@ -154,9 +154,9 @@ export default function HeroSection({
               </div>
 
               {/* Ejemplo visual de conversación bidireccional */}
-              <div className="space-y-3 text-sm">
-                <div className="bg-arenaDark rounded-2xl rounded-tl-sm p-3.5 text-carbon">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-pizarra mb-1">
+              <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm">
+                <div className="bg-arenaDark rounded-2xl rounded-tl-sm p-3 sm:p-3.5 text-carbon">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-pizarra mb-1">
                     <span>{hero.trustCard.chatUserLabel}</span>
                     <span className="text-grisMedio">
                       Código: {hero.trustCard.chatUserCode}
@@ -165,8 +165,8 @@ export default function HeroSection({
                   <p className="leading-snug">{hero.trustCard.chatUserMessage}</p>
                 </div>
 
-                <div className="bg-salviaLight border border-salvia/20 rounded-2xl rounded-tr-sm p-3.5 text-carbon ml-4">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-salvia mb-1">
+                <div className="bg-salviaLight border border-salvia/20 rounded-2xl rounded-tr-sm p-3 sm:p-3.5 text-carbon ml-2 sm:ml-4">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-salvia mb-1">
                     <span>{hero.trustCard.chatAdminLabel}</span>
                     <span>Confidencial</span>
                   </div>

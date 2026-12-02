@@ -47,27 +47,27 @@ export function SafeSpacesTalksSection({
   return (
     <section
       id="espacios-igualdad"
-      className="py-16 lg:py-24 bg-fondo-pagina border-b border-pizarra/10"
+      className="py-12 sm:py-16 lg:py-24 bg-fondo-pagina border-b border-pizarra/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-salvia mb-2">
             <i className="ph ph-chats-circle text-base" />
             {charlasYCitas.eyebrow}
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-pizarra">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-pizarra">
             {charlasYCitas.title}
           </h2>
         </div>
 
         {/* 2 tarjetas informativas con imagen debajo del texto */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10">
           {charlasYCitas.talks.map((talk) => {
             const isSalvia = talk.borderTone === 'salvia';
             return (
               <article
                 key={talk.id || talk.tag}
-                className={`card-editorial p-6 sm:p-8 flex flex-col justify-between gap-6 border-t-4 ${
+                className={`card-editorial p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 border-t-4 ${
                   isSalvia ? 'border-t-salvia' : 'border-t-pizarra'
                 }`}
               >
@@ -82,7 +82,7 @@ export function SafeSpacesTalksSection({
                     <i className="ph ph-microphone-stage" />
                     {talk.tag}
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-pizarra mb-3">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-pizarra mb-2.5 sm:mb-3">
                     {talk.title}
                   </h3>
                   <p className="text-sm sm:text-base text-grisMedio leading-relaxed">
@@ -133,14 +133,14 @@ export function SafeSpacesTalksSection({
         {showAppointmentForm && charlasYCitas.appointmentsEnabled && (
           <div
             id="form-agendar-cita"
-            className="mt-8 max-w-2xl mx-auto bg-white border border-[#E5E7EB] rounded-3xl shadow-xl p-6 sm:p-8 animate-fade-slide"
+            className="mt-7 sm:mt-8 max-w-2xl mx-auto bg-white border border-[#E5E7EB] rounded-2xl sm:rounded-3xl shadow-xl p-5 sm:p-8 animate-fade-slide"
           >
-            <div className="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-[#E5E7EB]">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#E5E7EB]">
               <div>
-                <h3 className="font-serif text-2xl font-bold text-pizarra">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-pizarra">
                   Agendar una Cita
                 </h3>
-                <p className="text-sm text-grisMedio mt-0.5">
+                <p className="text-xs sm:text-sm text-grisMedio mt-0.5">
                   Completa tus datos y especifica el motivo o categoría de tu cita.
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function SafeSpacesTalksSection({
                   value={categoria}
                   onChange={(e) => setCategoria(e.target.value)}
                   placeholder="Escribe la categoría o tema libremente..."
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
                 />
               </div>
 
@@ -185,7 +185,7 @@ export function SafeSpacesTalksSection({
                   value={codigo}
                   onChange={(e) => setCodigo(e.target.value.toUpperCase())}
                   placeholder="RC-XXXX (se autocompleta si ya registraste uno)"
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-arena text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-arena text-base sm:text-sm text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-terracota"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export function SafeSpacesTalksSection({
                   value={solicitud}
                   onChange={(e) => setSolicitud(e.target.value)}
                   placeholder="Indica que deseas agendar una cita y agrega los detalles o disponibilidad..."
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
                 />
               </div>
 
@@ -247,23 +247,23 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
     pillars.find((p) => p.id === activePillarId) || pillars[0];
 
   return (
-    <section id="guia-accion" className="py-16 lg:py-24 bg-fondo-pagina">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="guia-accion" className="py-12 sm:py-16 lg:py-24 bg-fondo-pagina">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Parte A */}
         <div>
-          <div className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-7 sm:mb-10">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-salvia mb-2">
               <i className="ph ph-footprints text-base" />
               {guiaAccion.partA.eyebrow}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-pizarra">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-pizarra">
               {guiaAccion.partA.title}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start mb-7 sm:mb-8">
             <div
-              className="lg:col-span-5 space-y-3"
+              className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3"
               role="tablist"
               aria-label="Pilares de acción"
             >
@@ -276,35 +276,35 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActivePillarId(pillar.id)}
-                    className={`w-full text-left p-5 rounded-3xl border transition-all duration-200 flex items-center gap-4 ${
+                    className={`w-full text-left p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 ${
                       isActive
                         ? 'bg-pizarra text-white border-pizarra shadow-lg'
                         : 'bg-white text-carbon border-[#E5E7EB] hover:border-salvia/50 hover:bg-salviaLight/40'
                     }`}
                   >
                     <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                      className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 ${
                         isActive
                           ? 'bg-salvia text-white'
                           : 'bg-arenaDark text-pizarra'
                       }`}
                     >
-                      <i className={`ph ${pillar.icon || 'ph-star'} text-xl`} />
+                      <i className={`ph ${pillar.icon || 'ph-star'} text-lg sm:text-xl`} />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <span
-                        className={`block text-[11px] font-bold uppercase tracking-wider ${
+                        className={`block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider ${
                           isActive ? 'text-salviaLight' : 'text-grisMedio'
                         }`}
                       >
                         {pillar.tag || `Pilar 0${index + 1}`}
                       </span>
-                      <span className="block font-serif text-lg font-bold leading-snug">
+                      <span className="block font-serif text-sm sm:text-lg font-bold leading-snug">
                         {pillar.title}
                       </span>
                     </div>
                     <i
-                      className={`ph ph-caret-right text-lg ${
+                      className={`hidden sm:inline-block ph ph-caret-right text-lg ${
                         isActive ? 'text-white' : 'text-grisMedio'
                       }`}
                     />
@@ -318,19 +318,19 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
                 id="pilar-contenido"
                 key={currentPillar.id}
                 role="tabpanel"
-                className="lg:col-span-7 card-editorial p-6 sm:p-8 animate-fade-slide"
+                className="lg:col-span-7 card-editorial p-5 sm:p-8 animate-fade-slide"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-salviaLight text-salvia flex items-center justify-center">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-salviaLight text-salvia flex items-center justify-center shrink-0">
                     <i
-                      className={`ph ${currentPillar.icon || 'ph-star'} text-2xl`}
+                      className={`ph ${currentPillar.icon || 'ph-star'} text-xl sm:text-2xl`}
                     />
                   </div>
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-salvia">
                       {currentPillar.tag}
                     </span>
-                    <h3 className="font-serif text-2xl font-bold text-pizarra">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-pizarra">
                       {currentPillar.title}
                     </h3>
                   </div>
@@ -375,29 +375,29 @@ export function ActionGuideSection({ guiaAccion, mediaMap }) {
 
         {/* Parte B */}
         <div>
-          <div className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-7 sm:mb-10">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-terracota mb-2">
               <i className="ph ph-lightbulb text-base" />
               {guiaAccion.partB.eyebrow}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-pizarra">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-pizarra">
               {guiaAccion.partB.title}
             </h2>
           </div>
 
           <div className="card-editorial overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 h-72 lg:h-full min-h-[300px] bg-arenaDark">
+            <div className="lg:col-span-5 h-56 sm:h-72 lg:h-full min-h-[220px] lg:min-h-[300px] bg-arenaDark">
               <SmartImage
                 src={guiaAccion.partB.exampleImage}
                 mediaMap={mediaMap}
                 alt={guiaAccion.partB.exampleImageAlt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
                 fallbackTitle={guiaAccion.partB.exampleTitle}
                 fallbackIcon="ph-road-horizon"
               />
             </div>
-            <div className="lg:col-span-7 p-7 sm:p-10 space-y-5">
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-pizarra">
+            <div className="lg:col-span-7 p-5 sm:p-10 space-y-4 sm:space-y-5">
+              <h3 className="font-serif text-xl sm:text-3xl font-bold text-pizarra">
                 {guiaAccion.partB.exampleTitle}
               </h3>
               <p className="text-sm sm:text-base text-grisMedio leading-relaxed">
@@ -498,24 +498,24 @@ export function AnonymousChannelSection({
   return (
     <section
       id="canal-anonimo"
-      className="py-16 lg:py-24 bg-fondo-pagina-alt border-t border-pizarra/10"
+      className="py-12 sm:py-16 lg:py-24 bg-fondo-pagina-alt border-t border-pizarra/10"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="card-editorial p-7 sm:p-10 lg:p-12">
-          <div className="text-center max-w-2xl mx-auto mb-8">
+        <div className="card-editorial p-5 sm:p-10 lg:p-12">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-salviaLight text-salvia text-xs font-bold mb-3">
               <i className="ph ph-lock-key text-base" />
               Atención Confidencial
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-pizarra">
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-pizarra">
               Canal Anónimo de RedContigo
             </h2>
-            <p className="mt-3 text-base text-grisMedio leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-grisMedio leading-relaxed">
               Comparte lo sucedido o solicita orientación. Cada envío queda asociado a tu código para que Claudia y Dafnhe puedan darte seguimiento.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() =>
@@ -554,10 +554,10 @@ export function AnonymousChannelSection({
             <form
               id="form-escribir"
               onSubmit={handleWriteSubmit}
-              className="mt-8 p-6 sm:p-8 rounded-3xl border-2 border-pizarra bg-arena/40 space-y-4 max-w-2xl mx-auto animate-fade-slide"
+              className="mt-6 sm:mt-8 p-4 sm:p-8 rounded-2xl sm:rounded-3xl border-2 border-pizarra bg-arena/40 space-y-4 max-w-2xl mx-auto animate-fade-slide"
             >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-serif text-2xl font-bold text-pizarra">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-pizarra">
                   Escribir a RedContigo
                 </h3>
                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-pizarra text-white">
@@ -578,7 +578,7 @@ export function AnonymousChannelSection({
                   value={writeCode}
                   onChange={(e) => setWriteCode(e.target.value.toUpperCase())}
                   placeholder="RC-XXXX (editable)"
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-pizarra"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-pizarra"
                 />
               </div>
 
@@ -593,7 +593,7 @@ export function AnonymousChannelSection({
                   id="escribir-situacion"
                   value={writeSituation}
                   onChange={(e) => setWriteSituation(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-pizarra"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-pizarra"
                 >
                   <option value="Comentarios o gestos no deseados">
                     Comentarios o gestos no deseados
@@ -625,7 +625,7 @@ export function AnonymousChannelSection({
                   value={writeMessage}
                   onChange={(e) => setWriteMessage(e.target.value)}
                   placeholder="Describe lo ocurrido con total libertad y reserva..."
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-pizarra"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-pizarra"
                 />
               </div>
 
@@ -653,10 +653,10 @@ export function AnonymousChannelSection({
             <form
               id="form-apoyo"
               onSubmit={handleSupportSubmit}
-              className="mt-8 p-6 sm:p-8 rounded-3xl border-2 border-terracota bg-arena/40 space-y-4 max-w-2xl mx-auto animate-fade-slide"
+              className="mt-6 sm:mt-8 p-4 sm:p-8 rounded-2xl sm:rounded-3xl border-2 border-terracota bg-arena/40 space-y-4 max-w-2xl mx-auto animate-fade-slide"
             >
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-serif text-2xl font-bold text-pizarra">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-pizarra">
                   Pedir Apoyo Anónimo
                 </h3>
                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-terracota text-white">
@@ -677,7 +677,7 @@ export function AnonymousChannelSection({
                   value={supportCode}
                   onChange={(e) => setSupportCode(e.target.value.toUpperCase())}
                   placeholder="RC-XXXX (editable)"
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-terracota"
                 />
               </div>
 
@@ -692,7 +692,7 @@ export function AnonymousChannelSection({
                   id="apoyo-tipo"
                   value={supportType}
                   onChange={(e) => setSupportType(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
                 >
                   <option value="Orientación sobre cómo actuar">
                     Orientación sobre cómo actuar
@@ -723,7 +723,7 @@ export function AnonymousChannelSection({
                   value={supportMessage}
                   onChange={(e) => setSupportMessage(e.target.value)}
                   placeholder="Cuéntanos cómo podemos orientarte o acompañarte hoy..."
-                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
+                  className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-terracota"
                 />
               </div>
 

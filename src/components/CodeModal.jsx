@@ -89,9 +89,9 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
       role="dialog"
       aria-modal="true"
       aria-labelledby="titulo-ventana-codigo"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-pizarraDark/65 backdrop-blur-sm animate-fade-slide"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2.5 sm:p-4 bg-pizarraDark/65 backdrop-blur-sm animate-fade-slide"
     >
-      <div className="relative w-full max-w-lg bg-white border border-[#E5E7EB] rounded-3xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-white border border-[#E5E7EB] rounded-3xl shadow-2xl p-5 sm:p-8 max-h-[90dvh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-salviaLight text-salvia text-xs font-semibold mb-2">
@@ -133,7 +133,7 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               value={codigo}
               onChange={(e) => handleCodeChange(e.target.value)}
               placeholder="RC-1234"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-arena text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-salvia"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-arena text-base sm:text-sm text-pizarra font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-salvia"
             />
           </div>
 
@@ -151,7 +151,7 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               value={gmail}
               onChange={(e) => setGmail(e.target.value)}
               placeholder="tucorreo@gmail.com"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
             />
           </div>
 
@@ -169,7 +169,7 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
               placeholder="Ingresa tu nombre completo"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               value={dni}
               onChange={(e) => setDni(e.target.value.slice(0, 12))}
               placeholder="Hasta 12 caracteres"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
             />
           </div>
 

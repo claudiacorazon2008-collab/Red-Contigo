@@ -184,7 +184,7 @@ export default function AdminDashboard({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="Ingresa la contraseña de tu cuenta"
-                  className="w-full pl-4 pr-11 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
+                  className="w-full pl-4 pr-11 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
                 />
                 <button
                   type="button"
@@ -256,35 +256,35 @@ export default function AdminDashboard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             <button
               type="button"
               onClick={onPreviewLive}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pizarra/25 bg-white text-pizarra text-xs font-semibold hover:bg-arenaDark"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-full border border-pizarra/25 bg-white text-pizarra text-xs font-semibold hover:bg-arenaDark"
             >
               <i className="ph ph-eye" />
-              Vista Previa en Vivo
+              Vista Previa
             </button>
             <button
               type="button"
               onClick={onPublish}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-salvia text-white text-xs font-semibold hover:bg-pizarra transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-salvia text-white text-xs font-semibold hover:bg-pizarra transition-colors shadow-sm"
             >
               <i className="ph ph-cloud-arrow-up" />
-              Publicar Cambios
+              Publicar
             </button>
             <button
               type="button"
               onClick={onExitAdmin}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-arenaDark text-carbon text-xs font-semibold hover:bg-gray-200"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-arenaDark text-carbon text-xs font-semibold hover:bg-gray-200"
             >
               <i className="ph ph-globe" />
-              Ver Sitio Público
+              Sitio Público
             </button>
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100"
             >
               <i className="ph ph-sign-out" />
               Salir
@@ -294,57 +294,59 @@ export default function AdminDashboard({
       </header>
 
       {/* Layout Principal CMS */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
         {/* Sidebar */}
-        <aside className="lg:col-span-3 space-y-5">
+        <aside className="lg:col-span-3 space-y-4 sm:space-y-5">
           {SIDEBAR_GROUPS.map((group) => (
             <div
               key={group.title}
-              className="bg-white border border-[#E5E7EB] rounded-3xl p-4 space-y-1.5 shadow-sm"
+              className="bg-white border border-[#E5E7EB] rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-sm"
             >
-              <h2 className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-grisMedio">
+              <h2 className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-grisMedio mb-1.5">
                 {group.title}
               </h2>
-              {group.items.map((item) => {
-                const isActive = activeTab === item.id;
-                const badgeCount =
-                  item.id === 'usuarios'
-                    ? inbox.usuarios.length
-                    : item.id === 'citas'
-                    ? inbox.citas.length
-                    : item.id === 'mensajes'
-                    ? inbox.mensajes.length
-                    : null;
+              <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1.5 pb-1 lg:pb-0">
+                {group.items.map((item) => {
+                  const isActive = activeTab === item.id;
+                  const badgeCount =
+                    item.id === 'usuarios'
+                      ? inbox.usuarios.length
+                      : item.id === 'citas'
+                      ? inbox.citas.length
+                      : item.id === 'mensajes'
+                      ? inbox.mensajes.length
+                      : null;
 
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveTab(item.id)}
-                    className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold transition-colors ${
-                      isActive
-                        ? 'bg-pizarra text-white'
-                        : 'text-carbon hover:bg-arenaDark'
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <i className={`ph ${item.icon} text-base`} />
-                      {item.label}
-                    </span>
-                    {badgeCount !== null && (
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                          isActive
-                            ? 'bg-salvia text-white'
-                            : 'bg-arenaDark text-pizarra'
-                        }`}
-                      >
-                        {badgeCount}
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveTab(item.id)}
+                      className={`shrink-0 lg:w-full flex items-center justify-between gap-2 px-3.5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-left text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap lg:whitespace-normal ${
+                        isActive
+                          ? 'bg-pizarra text-white'
+                          : 'bg-arena/60 lg:bg-transparent text-carbon hover:bg-arenaDark'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 sm:gap-2.5">
+                        <i className={`ph ${item.icon} text-base`} />
+                        {item.label}
                       </span>
-                    )}
-                  </button>
-                );
-              })}
+                      {badgeCount !== null && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                            isActive
+                              ? 'bg-salvia text-white'
+                              : 'bg-arenaDark text-pizarra'
+                          }`}
+                        >
+                          {badgeCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           ))}
 

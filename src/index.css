@@ -1,5 +1,7 @@
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: hidden;
 }
 
 html,
@@ -14,9 +16,11 @@ select,
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--color-fondoPagina, #C7D6E5);
   color: var(--color-carbon, #1F2937);
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .bg-fondo-pagina {
@@ -61,10 +65,12 @@ body {
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
-.card-editorial:hover,
-.editorial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -14px rgba(30, 58, 95, 0.14), 0 8px 16px -8px rgba(31, 41, 55, 0.06);
+@media (hover: hover) {
+  .card-editorial:hover,
+  .editorial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -14px rgba(30, 58, 95, 0.14), 0 8px 16px -8px rgba(31, 41, 55, 0.06);
+  }
 }
 
 .btn-primary {

@@ -38,10 +38,10 @@ export default function Footer({
               ¿Necesitas orientación o escucharte en confianza?
             </h2>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
             <a
               href="tel:100"
-              className="btn-accent inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold text-sm shadow-sm"
+              className="btn-accent w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold text-sm shadow-sm"
             >
               <i className="ph ph-phone-call text-lg" />
               Línea 100 (Atención Gratuita)
@@ -49,7 +49,7 @@ export default function Footer({
             <a
               href="#canal-anonimo"
               onClick={onOpenWriteForm}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-pizarra font-semibold text-sm hover:bg-salviaLight transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-pizarra font-semibold text-sm hover:bg-salviaLight transition-colors shadow-sm"
             >
               <i className="ph ph-pencil-simple-line text-lg text-salvia" />
               Escribir a RedContigo
@@ -59,8 +59,8 @@ export default function Footer({
       </div>
 
       {/* 4 Columnas */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {/* Columna 1: Identidad */}
           <div className="space-y-4">
             <div className="inline-flex items-center gap-3 bg-white rounded-2xl px-4 py-3 shadow-sm">
@@ -192,7 +192,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-white/75">
           <p>{general.copyrightText}</p>
           <p className="font-serif italic text-salviaLight">
             {general.footerQuote}
