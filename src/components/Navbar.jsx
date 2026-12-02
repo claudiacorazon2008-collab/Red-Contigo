@@ -17,12 +17,12 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]/80">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-2.5 sm:gap-4">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-5 xl:gap-8">
           {/* Izquierda: logotipo sin caja de fondo */}
           <a
             href="#inicio"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 xl:shrink-0 group focus:outline-none"
           >
             <SmartImage
               src={general.logoImage}
@@ -32,11 +32,11 @@ export default function Navbar({
               isLogo
             />
             <div className="leading-tight min-w-0">
-              <span className="block font-serif text-lg sm:text-2xl font-bold text-pizarra tracking-tight">
+              <span className="block font-serif text-lg sm:text-2xl font-bold text-pizarra tracking-tight whitespace-nowrap">
                 {general.sitePrefix}
                 <span className="text-salvia">{general.siteHighlight}</span>
               </span>
-              <span className="block text-[10px] sm:text-xs font-medium text-grisMedio truncate">
+              <span className="block text-[10px] sm:text-xs font-medium text-grisMedio truncate xl:overflow-visible xl:whitespace-nowrap">
                 {general.subtitle}
               </span>
             </div>
@@ -45,7 +45,7 @@ export default function Navbar({
           {/* Centro (desktop) */}
           <nav
             aria-label="Navegación principal"
-            className="hidden xl:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-5 2xl:gap-7 shrink-0"
           >
             {NAV_LINKS.map((link) => {
               const isCanal = link.href === '#canal-anonimo';
@@ -53,7 +53,7 @@ export default function Navbar({
                 <a
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-carbon hover:text-salvia transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-[13px] 2xl:text-sm font-semibold text-carbon hover:text-salvia transition-colors whitespace-nowrap"
                 >
                   {isCanal && (
                     <span className="w-2 h-2 rounded-full bg-salvia inline-block" />
@@ -65,28 +65,28 @@ export default function Navbar({
           </nav>
 
           {/* Derecha */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 2xl:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onOpenCodeModal}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-pizarra/25 bg-white text-pizarra text-sm font-semibold hover:bg-arenaDark transition-colors"
+              className="inline-flex items-center gap-1.5 2xl:gap-2 px-3.5 py-2 2xl:px-4 2xl:py-2.5 rounded-full border border-pizarra/25 bg-white text-pizarra text-xs 2xl:text-sm font-semibold hover:bg-arenaDark transition-colors whitespace-nowrap"
             >
-              <i className="ph ph-key text-base text-salvia" />
+              <i className="ph ph-key text-sm 2xl:text-base text-salvia" />
               Tengo un Código
             </button>
             <a
               href="#canal-anonimo"
               onClick={onOpenSupportForm}
-              className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"
+              className="btn-accent inline-flex items-center gap-1.5 2xl:gap-2 px-4 py-2 2xl:px-5 2xl:py-2.5 rounded-full text-xs 2xl:text-sm font-semibold shadow-sm whitespace-nowrap"
             >
-              <i className="ph ph-hand-heart text-base" />
+              <i className="ph ph-hand-heart text-sm 2xl:text-base" />
               Pedir Apoyo Anónimo
             </a>
             <button
               type="button"
               onClick={onOpenAdmin}
               title="Acceso al Panel CMS"
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full border border-[#E5E7EB] bg-arena text-pizarra text-xs font-semibold hover:bg-arenaDark transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 2xl:py-2.5 rounded-full border border-[#E5E7EB] bg-arena text-pizarra text-xs font-semibold hover:bg-arenaDark transition-colors whitespace-nowrap"
             >
               <i className="ph ph-sliders-horizontal text-sm text-salvia" />
               CMS
