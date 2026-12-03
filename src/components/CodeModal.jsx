@@ -24,7 +24,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
   const [codigo, setCodigo] = useState('');
   const [gmail, setGmail] = useState('');
   const [nombre, setNombre] = useState('');
-  const [dni, setDni] = useState('');
   const [savedRecord, setSavedRecord] = useState(null);
   const [caseMessages, setCaseMessages] = useState([]);
 
@@ -39,12 +38,10 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
     if (existing) {
       setGmail(existing.gmail || '');
       setNombre(existing.nombre || '');
-      setDni(existing.dni || '');
       setSavedRecord(existing);
     } else {
       setGmail('');
       setNombre('');
-      setDni('');
       setSavedRecord(null);
     }
     setCaseMessages(getSubmissionsByCode(initialCode));
@@ -59,7 +56,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
     if (existing) {
       setGmail(existing.gmail || '');
       setNombre(existing.nombre || '');
-      setDni(existing.dni || '');
       setSavedRecord(existing);
     } else {
       setSavedRecord(null);
@@ -74,7 +70,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
       codigo: cleanCode,
       gmail: gmail.trim(),
       nombre: nombre.trim(),
-      dni: dni.trim().slice(0, 12),
     });
 
     setCodigo(cleanCode);
@@ -86,7 +81,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
       Codigo: cleanCode,
       Nombre: record.nombre || '(No especificado)',
       Gmail: record.gmail || '(No especificado)',
-      DNI: record.dni || '(No especificado)',
       Fecha: new Date().toLocaleString('es-PE'),
     });
     showToast(`Código ${cleanCode} guardado y registrado en el CMS.`);
@@ -185,26 +179,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="modal-dni"
-              className="block text-sm font-semibold text-carbon mb-1.5"
-            >
-              Número de DNI
-            </label>
-            <input
-              id="modal-dni"
-              type="text"
-              inputMode="numeric"
-              maxLength={12}
-              required
-              value={dni}
-              onChange={(e) => setDni(e.target.value.slice(0, 12))}
-              placeholder="Hasta 12 caracteres"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-base sm:text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-salvia"
-            />
-          </div>
-
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <button
               type="submit"
@@ -246,10 +220,6 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               <div className="flex justify-between gap-3">
                 <dt className="text-grisMedio">Gmail:</dt>
                 <dd className="font-medium text-right break-all">{savedRecord.gmail}</dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-grisMedio">DNI:</dt>
-                <dd className="font-medium">{savedRecord.dni}</dd>
               </div>
             </dl>
             <div className="mt-4 pt-3 border-t border-salvia/20 flex justify-end">

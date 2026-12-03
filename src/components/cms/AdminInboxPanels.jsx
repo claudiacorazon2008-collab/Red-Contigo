@@ -317,6 +317,36 @@ export function MensajesInboxPanel({
                 >
                   Guardar Respuesta
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    let userEmail = '';
+                    try {
+                      const raw = localStorage.getItem(
+                        `redcontigo_registro_${(msg.codigo || '').trim().toUpperCase()}`
+                      );
+                      if (raw) {
+                        userEmail = JSON.parse(raw).gmail || '';
+                      }
+                    } catch {
+                      userEmail = '';
+                    }
+                    const replyText =
+                      (noteInputs[msg.id] || '').trim() ||
+                      `Hola, te escribimos de RedContigo respecto a tu consulta (${msg.codigo}).`;
+                    const subject = `Respuesta RedContigo (${msg.codigo})`;
+                    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                      userEmail
+                    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                      replyText
+                    )}`;
+                    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-terracota text-white text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
+                >
+                  <i className="ph ph-envelope-simple text-sm" />
+                  Responder por Gmail
+                </button>
               </div>
             </div>
           ))}
