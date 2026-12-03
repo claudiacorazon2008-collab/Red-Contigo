@@ -82,15 +82,6 @@ export default function Navbar({
               <i className="ph ph-hand-heart text-sm 2xl:text-base" />
               Pedir Apoyo Anónimo
             </a>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              title="Acceso al Panel CMS"
-              className="inline-flex items-center gap-1.5 px-3 py-2 2xl:py-2.5 rounded-full border border-[#E5E7EB] bg-arena text-pizarra text-xs font-semibold hover:bg-arenaDark transition-colors whitespace-nowrap"
-            >
-              <i className="ph ph-sliders-horizontal text-sm text-salvia" />
-              CMS
-            </button>
           </div>
 
           {/* Botón Menú Móvil */}
@@ -152,17 +143,6 @@ export default function Navbar({
                 <i className="ph ph-hand-heart text-base" />
                 Pedir Apoyo Anónimo
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenAdmin();
-                }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-[#E5E7EB] bg-arena text-pizarra text-sm font-semibold hover:bg-arenaDark transition-colors"
-              >
-                <i className="ph ph-sliders-horizontal text-base text-salvia" />
-                Panel CMS
-              </button>
             </div>
           </div>
         </div>

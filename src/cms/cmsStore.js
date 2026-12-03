@@ -328,19 +328,24 @@ export async function sendNotificationEmail(subject, data) {
     return false;
   }
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        _subject: `[RedContigo] ${subject}`,
-        _template: 'table',
-        _captcha: 'false',
-        ...data,
-      }),
+    const formData = new FormData();
+    formData.append('_subject', `[RedContigo] ${subject}`);
+    formData.append('_template', 'table');
+    formData.append('_captcha', 'false');
+    Object.entries(data || {}).forEach(([key, val]) => {
+      formData.append(key, String(val ?? ''));
     });
+
+    const res = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      }
+    );
     return res.ok;
   } catch {
     return false;
