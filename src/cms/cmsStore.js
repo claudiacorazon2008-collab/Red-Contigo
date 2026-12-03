@@ -320,3 +320,31 @@ export function getSubmissionsByCode(code) {
   return inbox.mensajes.filter((m) => m.codigo.toUpperCase() === clean);
 }
 
+// Correo real donde llegarán los registros, citas, denuncias y mensajes de apoyo
+export const NOTIFICATION_EMAIL = 'rojasdafnhe244@gmail.com';
+
+export async function sendNotificationEmail(subject, data) {
+  if (!NOTIFICATION_EMAIL || NOTIFICATION_EMAIL.includes('TU_CORREO')) {
+    return false;
+  }
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `[RedContigo] ${subject}`,
+        _template: 'table',
+        _captcha: 'false',
+        ...data,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   addAnonymousSubmission,
   addAppointmentRecord,
+  sendNotificationEmail,
 } from '../cms/cmsStore';
 import SmartImage from './SmartImage';
 
@@ -35,6 +36,14 @@ export function SafeSpacesTalksSection({
       solicitud: solicitud.trim(),
     });
     if (onInboxUpdated) onInboxUpdated();
+
+    sendNotificationEmail(`Nueva Cita Agendada (${cleanCode})`, {
+      Tipo: 'Cita / Charla',
+      Codigo: cleanCode,
+      Categoria: cleanCat,
+      Solicitud: solicitud.trim(),
+      Fecha: new Date().toLocaleString('es-PE'),
+    });
 
     setCategoria('');
     setSolicitud('');
@@ -470,6 +479,14 @@ export function AnonymousChannelSection({
     });
     if (onInboxUpdated) onInboxUpdated();
 
+    sendNotificationEmail(`Nueva Consulta / Situación (${usedCode})`, {
+      Tipo: 'Escribir situación (Canal Anónimo)',
+      Codigo: usedCode,
+      Situacion: writeSituation,
+      Mensaje: writeMessage.trim(),
+      Fecha: new Date().toLocaleString('es-PE'),
+    });
+
     setWriteMessage('');
     setActiveForm(null);
     showToast(
@@ -487,6 +504,14 @@ export function AnonymousChannelSection({
       mensaje: supportMessage.trim(),
     });
     if (onInboxUpdated) onInboxUpdated();
+
+    sendNotificationEmail(`Nueva Solicitud de Apoyo (${usedCode})`, {
+      Tipo: 'Apoyo anónimo',
+      Codigo: usedCode,
+      TipoDeApoyo: supportType,
+      Mensaje: supportMessage.trim(),
+      Fecha: new Date().toLocaleString('es-PE'),
+    });
 
     setSupportMessage('');
     setActiveForm(null);

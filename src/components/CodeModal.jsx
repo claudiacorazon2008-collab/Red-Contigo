@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   getSubmissionsByCode,
+  sendNotificationEmail,
   upsertUserRegistration,
 } from '../cms/cmsStore';
 
@@ -80,6 +81,14 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
     setSavedRecord(record);
     setCaseMessages(getSubmissionsByCode(cleanCode));
     onRegistered(cleanCode);
+    sendNotificationEmail(`Nuevo Registro (${cleanCode})`, {
+      Tipo: 'Registro de usuario',
+      Codigo: cleanCode,
+      Nombre: record.nombre || '(No especificado)',
+      Gmail: record.gmail || '(No especificado)',
+      DNI: record.dni || '(No especificado)',
+      Fecha: new Date().toLocaleString('es-PE'),
+    });
     showToast(`Código ${cleanCode} guardado y registrado en el CMS.`);
   };
 
@@ -115,10 +124,13 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
         </div>
 
         <p className="text-sm text-grisMedio mb-5 leading-relaxed">
-          Guarda tu código asignado o ingresa uno existente para identificar tu registro y consultar el seguimiento de tu caso.
+          {savedRecord
+            ? 'Tu código y registro han sido guardados correctamente.'
+            : 'Guarda tu código asignado o ingresa uno existente para identificar tu registro y consultar el seguimiento de tu caso.'}
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {!savedRecord && (
+          <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label
               htmlFor="modal-codigo"
@@ -201,21 +213,22 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
               <i className="ph ph-floppy-disk text-base" />
               Guardar y Registrar
             </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-5 py-3 rounded-full border border-[#E5E7EB] bg-arenaDark text-carbon font-semibold text-sm hover:bg-gray-200 transition-colors"
-            >
-              Cerrar
-            </button>
-          </div>
-        </form>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-3 rounded-full border border-[#E5E7EB] bg-arenaDark text-carbon font-semibold text-sm hover:bg-gray-200 transition-colors"
+              >
+                Cerrar
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Cuadro de confirmación #registro-guardado-box */}
         {savedRecord && (
           <div
             id="registro-guardado-box"
-            className="mt-6 p-4 rounded-2xl bg-salviaLight border border-salvia/30 text-sm animate-fade-slide"
+            className="mt-2 p-4 rounded-2xl bg-salviaLight border border-salvia/30 text-sm animate-fade-slide"
           >
             <div className="flex items-center gap-2 text-salvia font-bold mb-2">
               <i className="ph ph-check-circle text-lg" />
@@ -239,6 +252,15 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
                 <dd className="font-medium">{savedRecord.dni}</dd>
               </div>
             </dl>
+            <div className="mt-4 pt-3 border-t border-salvia/20 flex justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-2.5 rounded-full bg-pizarra text-white font-semibold text-xs hover:bg-pizarraDark transition-colors"
+              >
+                Listo, cerrar
+              </button>
+            </div>
           </div>
         )}
 
