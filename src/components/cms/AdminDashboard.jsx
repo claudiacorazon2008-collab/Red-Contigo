@@ -493,6 +493,21 @@ export default function AdminDashboard({
             />
           )}
         </section>
+
+        <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-grisMedio">
+            Sesión iniciada como{' '}
+            <span className="font-bold text-pizarra">{adminSession.name}</span>
+          </p>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E5E7EB] bg-white text-pizarra text-xs font-semibold hover:bg-arenaDark transition-colors"
+          >
+            <i className="ph ph-sign-out text-base text-terracota" />
+            Cerrar sesión / Cambiar a otra cuenta (Claudia o Dafnhe)
+          </button>
+        </div>
       </div>
     </div>
   );
