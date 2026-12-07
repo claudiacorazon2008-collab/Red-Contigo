@@ -343,10 +343,12 @@ export async function sendNotificationEmail(subject, data) {
         user_id: EMAILJS_PUBLIC_KEY,
         template_params: {
           to_email: NOTIFICATION_EMAIL,
+          email: NOTIFICATION_EMAIL,
+          reply_to: data?.Gmail || NOTIFICATION_EMAIL,
+          user_email: data?.Gmail || '(No especificado)',
           subject: `[RedContigo] ${subject}`,
           title: `[RedContigo] ${subject}`,
           name: data?.Nombre || data?.Codigo || 'Usuario RedContigo',
-          email: data?.Gmail || NOTIFICATION_EMAIL,
           message: detailsText,
           ...(data || {}),
         },
