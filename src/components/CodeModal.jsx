@@ -222,7 +222,25 @@ export default function CodeModal({ isOpen, onClose, onRegistered, showToast }) 
                 <dd className="font-medium text-right break-all">{savedRecord.gmail}</dd>
               </div>
             </dl>
-            <div className="mt-4 pt-3 border-t border-salvia/20 flex justify-end">
+            <div className="mt-4 pt-3 border-t border-salvia/20 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem('redcontigo_ultimo_codigo');
+                  const nextCode = generateRandomCode();
+                  setCodigo(nextCode);
+                  setNombre('');
+                  setGmail('');
+                  setSavedRecord(null);
+                  setCaseMessages([]);
+                  onRegistered('');
+                  showToast('Sesión cerrada. Puedes registrarte o ingresar con otra cuenta.');
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E5E7EB] bg-white text-pizarra font-semibold text-xs hover:bg-arenaDark transition-colors"
+              >
+                <i className="ph ph-sign-out text-sm text-terracota" />
+                Cerrar sesión / Cambiar cuenta
+              </button>
               <button
                 type="button"
                 onClick={onClose}
