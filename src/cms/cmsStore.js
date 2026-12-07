@@ -320,50 +320,39 @@ export function getSubmissionsByCode(code) {
   return inbox.mensajes.filter((m) => m.codigo.toUpperCase() === clean);
 }
 
-// Correo real donde llegarán los registros, citas, denuncias y mensajes de apoyo
+// Configuración de EmailJS para notificaciones directas a Gmail
 export const NOTIFICATION_EMAIL = 'rojasdafnhe244@gmail.com';
+const EMAILJS_SERVICE_ID = 'service_l98q2t4';
+const EMAILJS_TEMPLATE_ID = 'template_o2bo7fh';
+const EMAILJS_PUBLIC_KEY = '04jFWye_Dwr0vvGRn';
 
 export async function sendNotificationEmail(subject, data) {
-  if (!NOTIFICATION_EMAIL || NOTIFICATION_EMAIL.includes('TU_CORREO')) {
-    return false;
-  }
   try {
-    const iframeName = `rc_form_target_${Date.now()}`;
-    const iframe = document.createElement('iframe');
-    iframe.name = iframeName;
-    iframe.style.display = 'none';
-    document.body.appendChild(iframe);
+    const detailsText = Object.entries(data || {})
+      .map(([key, val]) => `${key}: ${val ?? ''}`)
+      .join('\n');
 
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = `https://formsubmit.co/${encodeURIComponent(NOTIFICATION_EMAIL)}`;
-    form.target = iframeName;
-    form.style.display = 'none';
-
-    const fields = {
-      _subject: `[RedContigo] ${subject}`,
-      _template: 'table',
-      _captcha: 'false',
-      ...(data || {}),
-    };
-
-    Object.entries(fields).forEach(([key, val]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = key;
-      input.value = String(val ?? '');
-      form.appendChild(input);
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        service_id: EMAILJS_SERVICE_ID,
+        template_id: EMAILJS_TEMPLATE_ID,
+        user_id: EMAILJS_PUBLIC_KEY,
+        template_params: {
+          to_email: NOTIFICATION_EMAIL,
+          subject: `[RedContigo] ${subject}`,
+          title: `[RedContigo] ${subject}`,
+          name: data?.Nombre || data?.Codigo || 'Usuario RedContigo',
+          email: data?.Gmail || NOTIFICATION_EMAIL,
+          message: detailsText,
+          ...(data || {}),
+        },
+      }),
     });
-
-    document.body.appendChild(form);
-    form.submit();
-
-    setTimeout(() => {
-      form.remove();
-      iframe.remove();
-    }, 8000);
-
-    return true;
+    return res.ok;
   } catch {
     return false;
   }
