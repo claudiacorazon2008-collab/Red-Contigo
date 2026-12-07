@@ -248,6 +248,7 @@ export default function App() {
           <Navbar
             general={activeContent.general}
             mediaMap={mediaMap}
+            isRegistered={Boolean(registeredCode)}
             onOpenCodeModal={() => setIsCodeModalOpen(true)}
             onOpenSupportForm={handleOpenSupportForm}
             onOpenAdmin={navigateToAdmin}

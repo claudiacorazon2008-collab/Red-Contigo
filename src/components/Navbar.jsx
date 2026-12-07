@@ -5,6 +5,7 @@ import SmartImage from './SmartImage';
 export default function Navbar({
   general,
   mediaMap,
+  isRegistered,
   onOpenCodeModal,
   onOpenSupportForm,
   onOpenAdmin,
@@ -66,14 +67,16 @@ export default function Navbar({
 
           {/* Derecha */}
           <div className="hidden lg:flex items-center gap-2 2xl:gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenCodeModal}
-              className="inline-flex items-center gap-1.5 2xl:gap-2 px-3.5 py-2 2xl:px-4 2xl:py-2.5 rounded-full border border-pizarra/25 bg-white text-pizarra text-xs 2xl:text-sm font-semibold hover:bg-arenaDark transition-colors whitespace-nowrap"
-            >
-              <i className="ph ph-key text-sm 2xl:text-base text-salvia" />
-              Tengo un Código
-            </button>
+            {!isRegistered && (
+              <button
+                type="button"
+                onClick={onOpenCodeModal}
+                className="inline-flex items-center gap-1.5 2xl:gap-2 px-3.5 py-2 2xl:px-4 2xl:py-2.5 rounded-full border border-pizarra/25 bg-white text-pizarra text-xs 2xl:text-sm font-semibold hover:bg-arenaDark transition-colors whitespace-nowrap"
+              >
+                <i className="ph ph-key text-sm 2xl:text-base text-salvia" />
+                Registrarse
+              </button>
+            )}
             <a
               href="#canal-anonimo"
               onClick={onOpenSupportForm}
@@ -121,17 +124,19 @@ export default function Navbar({
               );
             })}
             <div className="pt-3 mt-1 border-t border-[#E5E7EB] flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenCodeModal();
-                }}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-pizarra/25 bg-white text-pizarra text-sm font-semibold hover:bg-arenaDark transition-colors"
-              >
-                <i className="ph ph-key text-base text-salvia" />
-                Tengo un Código
-              </button>
+              {!isRegistered && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenCodeModal();
+                  }}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-pizarra/25 bg-white text-pizarra text-sm font-semibold hover:bg-arenaDark transition-colors"
+                >
+                  <i className="ph ph-key text-base text-salvia" />
+                  Registrarse
+                </button>
+              )}
               <a
                 href="#canal-anonimo"
                 onClick={() => {

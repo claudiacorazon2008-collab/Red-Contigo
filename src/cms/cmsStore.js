@@ -328,25 +328,42 @@ export async function sendNotificationEmail(subject, data) {
     return false;
   }
   try {
-    const formData = new FormData();
-    formData.append('_subject', `[RedContigo] ${subject}`);
-    formData.append('_template', 'table');
-    formData.append('_captcha', 'false');
-    Object.entries(data || {}).forEach(([key, val]) => {
-      formData.append(key, String(val ?? ''));
+    const iframeName = `rc_form_target_${Date.now()}`;
+    const iframe = document.createElement('iframe');
+    iframe.name = iframeName;
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `https://formsubmit.co/${encodeURIComponent(NOTIFICATION_EMAIL)}`;
+    form.target = iframeName;
+    form.style.display = 'none';
+
+    const fields = {
+      _subject: `[RedContigo] ${subject}`,
+      _template: 'table',
+      _captcha: 'false',
+      ...(data || {}),
+    };
+
+    Object.entries(fields).forEach(([key, val]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = String(val ?? '');
+      form.appendChild(input);
     });
 
-    const res = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`,
-      {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      }
-    );
-    return res.ok;
+    document.body.appendChild(form);
+    form.submit();
+
+    setTimeout(() => {
+      form.remove();
+      iframe.remove();
+    }, 8000);
+
+    return true;
   } catch {
     return false;
   }
