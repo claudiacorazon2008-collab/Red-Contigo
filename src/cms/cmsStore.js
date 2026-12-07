@@ -320,40 +320,27 @@ export function getSubmissionsByCode(code) {
   return inbox.mensajes.filter((m) => m.codigo.toUpperCase() === clean);
 }
 
-// Configuración de EmailJS para notificaciones directas a Gmail
+// Notificaciones directas a Gmail vía FormSubmit
 export const NOTIFICATION_EMAIL = 'rojasdafnhe244@gmail.com';
-const EMAILJS_SERVICE_ID = 'service_l98q2t4';
-const EMAILJS_TEMPLATE_ID = 'template_md98xnr';
-const EMAILJS_PUBLIC_KEY = '04jFWye_Dwr0vvGRn';
 
 export async function sendNotificationEmail(subject, data) {
   try {
-    const detailsText = Object.entries(data || {})
-      .map(([key, val]) => `${key}: ${val ?? ''}`)
-      .join('\n');
-
-    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        service_id: EMAILJS_SERVICE_ID,
-        template_id: EMAILJS_TEMPLATE_ID,
-        user_id: EMAILJS_PUBLIC_KEY,
-        template_params: {
-          to_email: NOTIFICATION_EMAIL,
-          email: NOTIFICATION_EMAIL,
-          reply_to: data?.Gmail || NOTIFICATION_EMAIL,
-          user_email: data?.Gmail || '(No especificado)',
-          subject: `[RedContigo] ${subject}`,
-          title: `[RedContigo] ${subject}`,
-          name: data?.Nombre || data?.Codigo || 'Usuario RedContigo',
-          message: detailsText,
-          ...(data || {}),
+    const res = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-      }),
-    });
+        body: JSON.stringify({
+          _subject: `[RedContigo] ${subject}`,
+          _template: 'table',
+          _captcha: 'false',
+          ...(data || {}),
+        }),
+      }
+    );
     return res.ok;
   } catch {
     return false;
