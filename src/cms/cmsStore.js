@@ -323,7 +323,7 @@ export function getSubmissionsByCode(code) {
 // Configuración de EmailJS para notificaciones directas a Gmail
 export const NOTIFICATION_EMAIL = 'rojasdafnhe244@gmail.com';
 const EMAILJS_SERVICE_ID = 'service_l98q2t4';
-const EMAILJS_TEMPLATE_ID = 'template_o2bo7fh';
+const EMAILJS_TEMPLATE_ID = 'template_md98xnr';
 const EMAILJS_PUBLIC_KEY = '04jFWye_Dwr0vvGRn';
 
 export async function sendNotificationEmail(subject, data) {
